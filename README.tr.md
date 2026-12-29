@@ -2,6 +2,8 @@
 
 ## RainNexus · Hızlı başlangıç
 
+**[Kaynaktan kurulum](#quick-start)** · [Kaynak kodu ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **Görsel** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **Sesli video** · MiniMax H3 (16:9) &nbsp; · &nbsp; **Seslendirme** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **Metin** · GLM 5.3 Flash
 
@@ -109,18 +111,14 @@
 
 Uygulama, yerel motoruyla birlikte gelir, sistemin kendi klasör seçicisini kullanır ve bilgisayarınızdaki CLI ajanlarını otomatik olarak bulur.
 
-**En son kararlı sürümü indirin**
-
-[macOS (Apple silicon)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[Tüm sürümler, sürüm notları ve yedek indirmeler](https://github.com/nexu-io/opentv/releases)
+Bu fork'un masaüstü veya tarayıcı modunu seçin. Orijinal kurulum dosyaları ve bulut hizmeti bu değişiklikleri içermez. [Kaynak kodu ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 Kaynak koddan çalıştırmak için **Node.js `>= 22.19.0`** ve **FFmpeg / FFprobe** kurun (macOS’ta `brew install ffmpeg`).
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. Yerel Bir Kodlama Ajanını Bağlayın (BYOA)
@@ -152,9 +150,8 @@ OpenTV MCP araçlarını ve opentv://skills/short-drama kaynağını kullanarak 
 ### 4. Web Studio’yu Kaynak Koddan Çalıştırın (Tarayıcı Modu)
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # ATLASCLOUD_API_KEY ekleyin (veya Settings bölümünden OpenDesign Go’ya giriş yapın)
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # http://127.0.0.1:41730 adresini açın (anında yenileme için `npm run dev`)
 ```
 

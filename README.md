@@ -2,6 +2,8 @@
 
 ## RainNexus · Quick start
 
+**[Install from source](#quick-start)** · [Source ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **Images** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **Video with audio** · MiniMax H3 (16:9) &nbsp; · &nbsp; **Speech** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **Text** · GLM 5.3 Flash
 
@@ -14,10 +16,6 @@
 ---
 
 <p align="center"><strong>🎬 Open-Source Alternative to Higgsfield &amp; LibTV — 💸 Cut AI Video Cost 10×, 🚀 Ship 1M-View Viral Hits &amp; $100K Dramas</strong></p>
-
-> [!TIP]
-> **☁️ Want to create short dramas & motion comics without installing anything? Try [OpenTV on OpenDesign Cloud](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_en).**
-> Remix 200+ viral drama templates directly in your browser — zero local GPU, Electron setup, or API keys needed. **[Launch Cloud Studio →](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_en)**
 
 <p align="center">
   <img src="docs/assets/readme/opentv-hero.webp" width="100%" alt="OpenTV — Open-Source Alternative to Higgsfield & LibTV. Direct 9:16 short dramas, motion comics, and AI films on an infinite canvas with 22 local AI agents and 1/10-cost multimodal models.">
@@ -113,18 +111,14 @@
 
 Includes a bundled local engine, native folder picker, and automatic local CLI agent discovery.
 
-**Download the latest stable release**
-
-[macOS (Apple silicon)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[All versions, release notes, and backup downloads](https://github.com/nexu-io/opentv/releases)
+Choose either desktop or browser mode below. Both run this fork. The upstream desktop installers and hosted service do not include these changes. [Source ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 To run from source, install **Node.js `>= 22.19.0`** and **FFmpeg / FFprobe** (`brew install ffmpeg` on macOS).
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. Connect a Local Coding Agent (BYOA)
@@ -156,9 +150,8 @@ Located in [`skills/`](skills/) and exposed as 5 MCP Resources (plus live canvas
 ### 4. Run Web Studio from Source (Browser Mode)
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # add ATLASCLOUD_API_KEY (or sign in to OpenDesign Go in Settings)
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # open http://127.0.0.1:41730 (`npm run dev` for hot reload)
 ```
 

@@ -1,7 +1,9 @@
 <!-- opentv-utm-source-supported -->
 # Install OpenTV
 
-Follow this guide to install **OpenTV** (`nexu-io/opentv`) locally and connect its Headless MCP server and Director Skills to your local Coding Agent.
+Follow this guide to install **OpenTV** (`hell401/opentv`, RainNexus fork) locally and connect its Headless MCP server and Director Skills to your local Coding Agent.
+
+Use this checkout for the desktop, browser and MCP workflows. Choose **Model Manager → Add Provider → RainNexus** before entering your model API key. See the [setup guide](docs/RAINNEXUS.md). To update, confirm that `git remote get-url origin` points to `hell401/opentv`, run `git pull --ff-only origin main`, then repeat the dependency and build steps.
 
 ## Prerequisites
 
@@ -12,7 +14,7 @@ Follow this guide to install **OpenTV** (`nexu-io/opentv`) locally and connect i
 ## 1. Clone, install, and build
 
 ```sh
-git clone --depth 1 --single-branch --branch main https://github.com/nexu-io/opentv.git
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
 cd opentv
 npm ci
 npm run build
@@ -56,7 +58,7 @@ For hosted ChatGPT, follow [OpenAI’s connection guide](https://developers.open
 npm start
 ```
 
-Open http://127.0.0.1:41730. To run the desktop app instead, use `npm --prefix desktop install` followed by `npm --prefix desktop run dev` from the repository root.
+Open http://127.0.0.1:41730. To run the desktop app instead, use `npm --prefix desktop ci` followed by `npm --prefix desktop run dev` from the repository root.
 
 Leave Studio running. In a second terminal at the repository root, verify both transports. This checks initialization, the tool and resource lists and `opentv_list_projects` with secrets redacted.
 

@@ -2,6 +2,8 @@
 
 ## RainNexus · Mulai cepat
 
+**[Pasang dari sumber](#quick-start)** · [ZIP kode sumber](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **Gambar** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **Video bersuara** · MiniMax H3 (16:9) &nbsp; · &nbsp; **Suara** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **Teks** · GLM 5.3 Flash
 
@@ -14,10 +16,6 @@
 ---
 
 <p align="center"><strong>🎬 Alternatif Open-Source untuk Higgsfield &amp; LibTV — 💸 Pangkas Biaya Video AI 10×, 🚀 Rilis Video Viral 1 Juta Tayangan &amp; Drama $100K</strong></p>
-
-> [!TIP]
-> **☁️ Ingin buat drama pendek & komik gerak tanpa instalasi lokal? Coba [OpenTV di OpenDesign Cloud](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_id).**
-> Remix 200+ template viral langsung di browser — tanpa GPU lokal atau setup API key. **[Buka Cloud Studio →](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_id)**
 
 <p align="center">
   <img src="docs/assets/readme/opentv-hero.webp" width="100%" alt="OpenTV — Alternatif Open-Source untuk Higgsfield & LibTV. Sutradarai drama pendek 9:16, motion comic, dan film AI di kanvas tak terbatas dengan 22 agen AI lokal dan model multimodal berbiaya 1/10.">
@@ -113,18 +111,14 @@
 
 Sudah termasuk mesin lokal bawaan, pemilih folder native, dan deteksi otomatis agen CLI lokal.
 
-**Unduh rilis stabil terbaru**
-
-[macOS (Apple silicon)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[Semua versi, catatan rilis, dan unduhan cadangan](https://github.com/nexu-io/opentv/releases)
+Pilih mode desktop atau peramban pada fork ini. Pemasang dan layanan awan asli tidak menyertakan perubahan ini. [ZIP kode sumber](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 Untuk menjalankan dari kode sumber, instal **Node.js `>= 22.19.0`** dan **FFmpeg / FFprobe** (`brew install ffmpeg` di macOS).
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. Hubungkan Agen Coding Lokal (BYOA)
@@ -156,9 +150,8 @@ Berada di [`skills/`](skills/) dan diekspos sebagai 5 MCP Resources (ditambah st
 ### 4. Jalankan Web Studio dari Kode Sumber (Mode Browser)
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # tambahkan ATLASCLOUD_API_KEY (atau login ke OpenDesign Go di Settings)
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # buka http://127.0.0.1:41730 (`npm run dev` untuk hot reload)
 ```
 

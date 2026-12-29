@@ -28,23 +28,15 @@ test('each README links to every other language above the Quick Start', async ()
   }
 });
 
-test('each Quick Start links to stable desktop installers before the GitHub fallback', async () => {
-  const base = 'https://releases.open-design.ai/opentv/desktop/stable/latest/';
-  const releases = `https://github.com/${BRAND.repositorySlug}/releases`;
-  for (const file of readmes) {
-    const markdown = await readFile(join(root, file), 'utf8');
-    const quickStart = markdown.split('<a id="quick-start"></a>')[1]?.split('```sh')[0] ?? '';
-    const links = [...quickStart.matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g)]
-      .filter(([, , url]) => url.startsWith(base) || url.startsWith(releases));
-    assert.deepEqual(links.map(([, , url]) => url), [
-      base + BRAND.artifactPrefix + '-mac-arm64.dmg',
-      base + BRAND.artifactPrefix + '-mac-x64.dmg',
-      base + BRAND.artifactPrefix + '-win-x64-setup.exe',
-      releases,
-    ], file);
-    assert.match(links[0][1], /Apple/, file);
-    assert.match(links[1][1], /Intel/, file);
-    assert.match(links[2][1], /Windows/, file);
+test('all installation paths use the RainNexus fork on main', async () => {
+  const repo = 'https://github.com/hell401/opentv';
+  for (const file of [...readmes, 'install.md', 'skills/opentv-cli/SKILL.md']) {
+    const source = await readFile(join(root, file), 'utf8');
+    const isReadme = readmes.includes(file);
+    const commands = source.match(/^git clone .*$/gm) ?? [];
+    assert.deepEqual(commands, Array(isReadme ? 2 : 1).fill(`git clone --branch main --single-branch ${repo}.git`), file);
+    assert.doesNotMatch(source, /releases\.open-design\.ai|github\.com\/nexu-io\/opentv\/releases/, file);
+    if (isReadme) assert.ok(source.includes(repo + '/archive/refs/heads/main.zip'), file);
   }
 });
 

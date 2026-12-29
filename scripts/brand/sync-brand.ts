@@ -112,6 +112,11 @@ export function brandEdits(root: string) {
     const source = read(file);
     const section = file === cli ? source : source.match(/<a id="quick-start"><\/a>[\s\S]*?(?=\n<a id=|$)/)?.[0];
     if (!section) throw new Error(`Missing Quick Start in ${file}`);
+    // Source-only fork guides have no binary release URLs to rename.
+    if (section.includes('git clone --branch main --single-branch https://github.com/hell401/opentv.git')) {
+      if (/https?:\/\/[^\s)]+\.(?:dmg|exe)\b/.test(section)) throw new Error(`Mixed installation sources in ${file}`);
+      continue;
+    }
     const suffixes = new Set(['mac-arm64.dmg', 'mac-x64.dmg', 'win-x64-setup.exe']);
     const updated = section.replace(/https?:\/\/[^\s)]+-(mac-(?:arm64|x64)\.dmg|win-x64-setup\.exe)(?=[\s)]|$)/g,
       (_, suffix: string) => {

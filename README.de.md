@@ -2,6 +2,8 @@
 
 ## RainNexus · Schnellstart
 
+**[Aus dem Quellcode installieren](#quick-start)** · [Quellcode als ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **Bilder** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **Video mit Ton** · MiniMax H3 (16:9) &nbsp; · &nbsp; **Sprache** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **Text** · GLM 5.3 Flash
 
@@ -109,18 +111,14 @@
 
 Mit integrierter lokaler Engine, nativer Ordnerauswahl und automatischer Erkennung lokaler CLI-Agenten.
 
-**Neueste stabile Version herunterladen**
-
-[macOS (Apple Silicon)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[Alle Versionen, Release Notes und alternative Downloads](https://github.com/nexu-io/opentv/releases)
+Wähle den Desktop- oder Browsermodus dieses Forks. Die ursprünglichen Installationspakete und der Cloud-Dienst enthalten diese Änderungen nicht. [Quellcode als ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 Um OpenTV aus dem Quellcode auszuführen, installiere **Node.js `>= 22.19.0`** und **FFmpeg / FFprobe** (`brew install ffmpeg` unter macOS).
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. Einen lokalen Coding-Agenten verbinden (BYOA)
@@ -152,9 +150,8 @@ Sie liegen in [`skills/`](skills/) und werden als 5 MCP-Ressourcen bereitgestell
 ### 4. Web Studio aus dem Quellcode starten (Browser-Modus)
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # ATLASCLOUD_API_KEY eintragen (oder unter Settings bei OpenDesign Go anmelden)
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # http://127.0.0.1:41730 öffnen (`npm run dev` für Hot Reload)
 ```
 

@@ -2,6 +2,8 @@
 
 ## RainNexus · เริ่มต้นใช้งาน
 
+**[ติดตั้งจากซอร์สโค้ด](#quick-start)** · [ซอร์สโค้ด ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **รูปภาพ** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **วิดีโอพร้อมเสียง** · MiniMax H3 (16:9) &nbsp; · &nbsp; **เสียงบรรยาย** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **ข้อความ** · GLM 5.3 Flash
 
@@ -14,10 +16,6 @@
 ---
 
 <p align="center"><strong>🎬 ทางเลือกโอเพนซอร์สแทน Higgsfield &amp; LibTV — 💸 ลดต้นทุนวิดีโอ AI ลง 10 เท่า, 🚀 ปั้นผลงานไวรัล 1 ล้านวิว และซีรีส์สั้นมูลค่า $100K</strong></p>
-
-> [!TIP]
-> **☁️ อยากสร้างซีรีส์สั้นและมังงะเคลื่อนไหวโดยไม่ต้องติดตั้งในเครื่อง? ลองใช้ [OpenTV บน OpenDesign Cloud](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_th)**
-> รีมิกซ์เทมเพลตไวรัลกว่า 200 แบบได้ทันทีบนเบราว์เซอร์ ไม่ต้องใช้ GPU หรือตั้งค่า API key **[เปิด Cloud Studio →](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_th)**
 
 <p align="center">
   <img src="docs/assets/readme/opentv-hero.webp" width="100%" alt="OpenTV — Open-Source Alternative to Higgsfield & LibTV. Direct 9:16 short dramas, motion comics, and AI films on an infinite canvas with 22 local AI agents and 1/10-cost multimodal models.">
@@ -113,18 +111,14 @@
 
 มาพร้อมเอนจินในเครื่องที่รวมมาให้ ตัวเลือกโฟลเดอร์แบบเนทีฟ และการค้นหา CLI agent ในเครื่องโดยอัตโนมัติ
 
-**ดาวน์โหลดรุ่นเสถียรล่าสุด**
-
-[macOS (Apple silicon)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[ทุกเวอร์ชัน บันทึกการออกรุ่น และลิงก์ดาวน์โหลดสำรอง](https://github.com/nexu-io/opentv/releases)
+เลือกโหมดเดสก์ท็อปหรือเบราว์เซอร์ของฟอร์กนี้ ตัวติดตั้งและบริการคลาวด์ของโครงการต้นทางไม่มีการเปลี่ยนแปลงนี้ [ซอร์สโค้ด ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 หากต้องการรันจากซอร์สโค้ด ให้ติดตั้ง **Node.js `>= 22.19.0`** และ **FFmpeg / FFprobe** (`brew install ffmpeg` บน macOS)
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. เชื่อมต่อเอเจนต์เขียนโค้ดในเครื่อง (BYOA)
@@ -156,9 +150,8 @@ Use OpenTV MCP tools and opentv://skills/short-drama to create a 9:16 cyberpunk 
 ### 4. รัน Web Studio จากซอร์สโค้ด (โหมดเบราว์เซอร์)
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # add ATLASCLOUD_API_KEY (or sign in to OpenDesign Go in Settings)
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # open http://127.0.0.1:41730 (`npm run dev` for hot reload)
 ```
 

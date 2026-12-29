@@ -2,6 +2,8 @@
 
 ## RainNexus · 快速開始
 
+**[從原始碼安裝](#quick-start)** · [下載原始碼 ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **圖片** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **有聲影片** · MiniMax H3 (16:9) &nbsp; · &nbsp; **配音** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **文字** · GLM 5.3 Flash
 
@@ -109,18 +111,14 @@
 
 桌面版內建本機引擎與系統原生的資料夾選擇器，還會自動尋找電腦上的命令列代理工具。
 
-**下載最新穩定版**
-
-[macOS (Apple silicon)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[所有版本、版本說明與備用下載連結](https://github.com/nexu-io/opentv/releases)
+請選擇下方的桌面或瀏覽器模式，兩者都執行此 Fork。上游桌面安裝包和雲端服務不包含這些變更。 [下載原始碼 ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 若要從原始碼執行，請先安裝 **Node.js `>= 22.19.0`** 及 **FFmpeg / FFprobe**（macOS 可執行 `brew install ffmpeg`）。
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. 連接本機程式設計代理（BYOA）
@@ -152,9 +150,8 @@ npm run mcp:check
 ### 4. 從原始碼啟動網頁版 Studio（瀏覽器模式）
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # 填入 ATLASCLOUD_API_KEY，或在「設定」登入 OpenDesign Go
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # 開啟 http://127.0.0.1:41730，開發時可用 `npm run dev` 即時重新載入
 ```
 

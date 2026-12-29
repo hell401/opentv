@@ -2,6 +2,8 @@
 
 ## RainNexus · Início rápido
 
+**[Instalar a partir do código-fonte](#quick-start)** · [Código-fonte ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **Imagens** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **Vídeo com áudio** · MiniMax H3 (16:9) &nbsp; · &nbsp; **Voz** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **Texto** · GLM 5.3 Flash
 
@@ -109,18 +111,14 @@
 
 O aplicativo inclui um mecanismo local, um seletor de pastas do sistema e detecção automática de agentes de linha de comando instalados no computador.
 
-**Baixe a versão estável mais recente**
-
-[macOS (Apple silicon)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[Todas as versões, notas de lançamento e links alternativos para download](https://github.com/nexu-io/opentv/releases)
+Escolha o modo desktop ou navegador deste fork. Os instaladores e o serviço na nuvem originais não incluem essas alterações. [Código-fonte ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 Para executar a partir do código-fonte, instale o **Node.js `>= 22.19.0`** e o **FFmpeg / FFprobe** (no macOS, use `brew install ffmpeg`).
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. Conecte um agente de programação local (BYOA)
@@ -152,9 +150,8 @@ As Skills ficam em [`skills/`](skills/) e estão disponíveis como cinco recurso
 ### 4. Execute o Web Studio a partir do código-fonte (modo navegador)
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # adicione ATLASCLOUD_API_KEY ou entre no OpenDesign Go pelas configurações
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # abra http://127.0.0.1:41730 (use `npm run dev` para recarregar a cada alteração)
 ```
 

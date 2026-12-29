@@ -1,41 +1,31 @@
 ---
 name: opentv-cli
-description: Drive OpenTV from any coding agent (Codex, Claude Code, DeepSeek Harness, WorkBuddy, Cursor) using the `opentv` CLI — including guiding users to install or update the latest OpenTV Desktop client, one-liner image/video/audio generation that auto-lands on an editable canvas, full multi-shot DAG orchestration, FFmpeg stitching, and launching/focusing OpenTV Studio (`opentv open`).
+description: Drive OpenTV from any coding agent (Codex, Claude Code, DeepSeek Harness, WorkBuddy, Cursor) using the `opentv` CLI — including guiding users to build or update the RainNexus fork from source, one-liner image/video/audio generation that auto-lands on an editable canvas, full multi-shot DAG orchestration, FFmpeg stitching, and launching/focusing OpenTV Studio (`opentv open`).
 ---
 
 # OpenTV CLI Skill (`opentv`)
 
 Use the `opentv` command-line interface to create images, videos, audio, short dramas, and multi-shot infinite-canvas workflows in OpenTV without manual UI clicks or MCP config setup.
 
-## 0. Install & Update OpenTV Desktop Client (Run First!)
+## 0. Install and update the RainNexus fork
 
-`opentv` is bundled directly inside the **OpenTV Desktop** app (with pre-signed Node runtime, FFmpeg/FFprobe, and `vela` login — zero extra runtime setup required).
+### Step A. Use the fork checkout
 
-### Step A: Check whether `opentv` is installed
+Check `command -v opentv` and the checkout used by the CLI. For a fresh install use Node.js 22.19+, npm, FFmpeg and FFprobe.
 
 ```bash
-command -v opentv || ls -l ~/.opentv/bin/opentv
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv
+npm ci
+npm run build
+npm run cli -- install-shim
 ```
 
-- **If `opentv` is NOT installed yet**, stop and guide the user to install the latest OpenTV Desktop client for their OS:
-  - **macOS (Apple Silicon / M1–M4)**: https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg
-  - **macOS (Intel)**: https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg
-  - **Windows (x64)**: https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe
-  - **Linux / All versions & release notes**: https://github.com/nexu-io/opentv/releases/latest
-- After downloading and installing:
-  1. Open **OpenTV** once (on macOS, drag it into `/Applications` first so it does not run from App Translocation).
-  2. Launching the app automatically writes `~/.opentv/bin/opentv` (Windows: `%USERPROFILE%\.opentv\bin\opentv.cmd`).
-  3. Optional: add `~/.opentv/bin` to `PATH` or run `~/.opentv/bin/opentv install-shim` so plain `opentv` works everywhere.
-- *(Source checkout fallback for contributors)*: `git clone https://github.com/nexu-io/opentv.git && cd opentv && npm ci && npm run cli -- install-shim`.
+If a different installation is first on PATH, run `npm run cli -- status` from this checkout. Start the local Studio from the same checkout with `npm start`. Check that Model Manager offers RainNexus before configuring credentials.
 
-### Step B: Check for Client Updates Before Starting Work
+### Step B. Check the source before updates
 
-Always run `opentv status` (or `opentv update check --refresh`) at the start of a session:
-- `opentv status` automatically checks the official release feed (24-hour local cache, non-blocking when offline) and returns `data.client`:
-  - `currentVersion`, `latestVersion`, `updateAvailable`, `desktopInstalled`, `downloadUrl`, `updateHint`.
-- **If `data.client.updateAvailable === true`**:
-  - Tell the user concisely that a newer OpenTV Desktop version is available (`currentVersion -> latestVersion`), share `downloadUrl` (or remind them to click **OpenTV → Check for Updates** in the desktop app), and ask whether they want to update first or continue on the current version.
-  - Never silently overwrite the app or block the user if the update feed is unreachable (`offlineOrSkipped: true`).
+Run `opentv status` for readiness. Desktop update hints refer to upstream builds. For this fork, verify `git remote get-url origin` points to `hell401/opentv`. When the user requests an update, run `git pull --ff-only origin main` from a clean checkout and repeat the install and build steps above.
 
 ## 1. Command Resolution & Output Contract
 
@@ -48,7 +38,6 @@ Always run `opentv status` (or `opentv update check --refresh`) at the start of 
 
 ```bash
 opentv status                    # Client version/update check, account, workspace, balance, Studio runtime & bound project
-opentv update check --refresh    # Force-refresh latest Desktop client version check
 opentv doctor                    # FFmpeg, providers, local MiniMax H3 & Sculta readiness
 opentv login --wait              # Open browser login and wait until authorized (no manual polling)
 opentv workspace list            # List personal/team OpenDesign workspaces
@@ -140,8 +129,7 @@ opentv <any-command> --schema    # Inspect underlying JSON Schema before passing
 
 ## 6. Agent Discipline
 
-- Always verify `opentv` is installed (Step 0A) and run `opentv status` first (Step 0B) to check both client updates and sign-in readiness.
-- If `data.client.updateAvailable` is `true`, surface the available update and download link cleanly before long jobs.
+- Always verify `opentv` is installed (Step 0A) and run `opentv status` first (Step 0B) to check source and sign-in readiness.
 - If signed out (`exitCode: 3`), run `opentv login --wait` or tell the user to configure BYOK in Studio (`opentv open --view settings`). Never ask for API keys in chat.
 - For multi-node workflows, build the canvas first, run `opentv run --all --dry-run` to show the cost estimate, and confirm before burning credits on long batches.
 - Always end a canvas creation task with `opentv open` (or return `studioUrl`) so the user can visually inspect, tweak, and re-run nodes in OpenTV Studio.

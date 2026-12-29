@@ -11,7 +11,7 @@ import {
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
-test('committed manifests, NSIS include and Quick Start downloads match shared/brand.json', () => {
+test('committed manifests, NSIS include and source-only guides pass brand validation', () => {
   const edits = brandEdits(root);
   assert.deepEqual([...edits.keys()], [], 'Run node --experimental-strip-types scripts/brand/sync-brand.ts and commit the changes');
   assert.equal(JSON.parse(readFileSync(join(root, 'desktop/package.json'), 'utf8')).productName, BRAND.internal.macBundleBaseName);
@@ -33,6 +33,13 @@ test('a rename updates only managed fields and can be round-tripped without refo
     'README.md', 'README.zh-CN.md', 'README.zh-TW.md', 'README.ja.md', 'README.ko.md', 'README.id.md', 'README.th.md', 'README.tr.md', 'README.es.md', 'README.de.md', 'README.pt-BR.md', 'skills/opentv-cli/SKILL.md',
   ];
   for (const file of files) if (!file.endsWith('.nsh')) write(file, read(file));
+  // Exercise the upstream binary distribution template independently of the fork's source guides.
+  const downloads = ['mac-arm64.dmg', 'mac-x64.dmg', 'win-x64-setup.exe']
+    .map(suffix => `https://releases.open-design.ai/opentv/desktop/stable/latest/${BRAND.artifactPrefix}-${suffix}`)
+    .join('\n');
+  const template = '<a id="quick-start"></a>\n' + downloads;
+  const isGuide = (file: string) => file.startsWith('README') || file === 'skills/opentv-cli/SKILL.md';
+  for (const file of files.filter(isGuide)) write(file, template);
   const config = JSON.parse(read('shared/brand.json'));
   Object.assign(config.brand, {
     displayName: 'Example Studio', shortName: 'Studio', artifactPrefix: 'Example-Studio', websiteUrl: 'https://studio.example',
@@ -58,7 +65,7 @@ test('a rename updates only managed fields and can be round-tripped without refo
   assert.equal(brandEdits(dir).size, 0);
   write('shared/brand.json', read('shared/brand.json'));
   const restored = brandEdits(dir);
-  for (const file of files) assert.equal(restored.get(file), read(file), file);
+  for (const file of files) assert.equal(restored.get(file), isGuide(file) ? template : read(file), file);
 });
 
 test('storage migrations retain every historical prefix and helper copies exclude the active helper', () => {

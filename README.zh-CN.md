@@ -2,6 +2,8 @@
 
 ## RainNexus · 快速开始
 
+**[从源码安装](#quick-start)** · [下载源码 ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **图像** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **有声视频** · MiniMax H3 (16:9) &nbsp; · &nbsp; **配音** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **文本** · GLM 5.3 Flash
 
@@ -14,10 +16,6 @@
 ---
 
 <p align="center"><strong>🎬 Higgsfield &amp; LibTV 开源替代 —— 💸 成本直降 10 倍，🚀 打造百万播放爆款与 10 万美金 AI 短剧</strong></p>
-
-> [!TIP]
-> **☁️ 不想装桌面端或折腾本地配置？直接在浏览器体验 [OpenTV 云端短剧/漫剧工作台](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_zh)。**
-> 免安装、免显卡、免配 API Key，直接二创 200+ 爆款短剧与漫剧模板一键成片。**[立即在线创作 →](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_zh)**
 
 <p align="center">
   <img src="docs/assets/readme/opentv-hero.zh-CN.webp" width="100%" alt="OpenTV —— Higgsfield & LibTV 开源替代。用 22 个本地 AI Agent 与 1/10 成本多模态模型，在无限画布上一站式创作 9:16 短剧、漫剧与商业大片。">
@@ -113,18 +111,14 @@
 
 内置原生 **Electron 客户端**（`desktop/`），自动托管本地引擎、支持原生文件夹选择与本地 CLI Agent 自动探测。
 
-**下载最新稳定版**
-
-[macOS (Apple 芯片)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[查看全部版本、更新说明和备用下载](https://github.com/nexu-io/opentv/releases)
+下方桌面模式和浏览器模式任选一种，均运行本 Fork。上游桌面安装包和云端服务不包含本次接入。 [下载源码 ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 从源码运行需先安装 **Node.js `>= 22.19.0`** 与 **FFmpeg / FFprobe**（macOS：`brew install ffmpeg`）。
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. 接入本地编程代理（BYOA）
@@ -156,9 +150,8 @@ npm run mcp:check
 ### 4. 源码启动 Web Studio（浏览器模式）
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # 填入 ATLASCLOUD_API_KEY（或在设置中登录 OpenDesign Go）
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # 访问 http://127.0.0.1:41730（开发热更新用 npm run dev）
 ```
 

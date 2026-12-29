@@ -2,6 +2,8 @@
 
 ## RainNexus · クイックスタート
 
+**[ソースからインストール](#quick-start)** · [ソース ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
+
 **画像** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
 **音声付き動画** · MiniMax H3 (16:9) &nbsp; · &nbsp; **音声合成** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **テキスト** · GLM 5.3 Flash
 
@@ -14,10 +16,6 @@
 ---
 
 <p align="center"><strong>🎬 Higgsfield &amp; LibTV のオープンソース代替 —— 💸 AI 動画制作コストを 1/10 に削減、🚀 100 万再生ヒットと 10 万ドル級ショートドラマを実現</strong></p>
-
-> [!TIP]
-> **☁️ インストール不要でショートドラマ・漫画動画を制作 — [OpenTV クラウド版](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_ja) をブラウザで今すぐ体験。**
-> ローカル GPU や API キー設定なしで、200 以上の人気テンプレートをすぐリミックスできます。**[クラウド版を開く →](https://open-design.ai/studio/studios/tv?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opentv_top_ja)**
 
 <p align="center">
   <img src="docs/assets/readme/opentv-hero.ja.webp" width="100%" alt="OpenTV —— Higgsfield & LibTV のオープンソース代替。22 のローカル AI Agent と 1/10 コストのマルチモーダルモデルで、9:16 ショートドラマ・モーションコミック・AI 映像を制作。">
@@ -113,18 +111,14 @@
 
 ローカルエンジン内蔵、ネイティブフォルダ選択、ローカル CLI Agent 自動検出に対応。
 
-**最新の安定版をダウンロード**
-
-[macOS (Apple シリコン)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-arm64.dmg) · [macOS (Intel)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-mac-x64.dmg) · [Windows (x64)](https://releases.open-design.ai/opentv/desktop/stable/latest/OpenTV-win-x64-setup.exe)
-
-[すべてのバージョン、リリースノート、予備のダウンロード先](https://github.com/nexu-io/opentv/releases)
+このフォークのデスクトップ版かブラウザ版を選んでください。上流のインストーラーやクラウドサービスには、この変更は含まれません。 [ソース ZIP](https://github.com/hell401/opentv/archive/refs/heads/main.zip)
 
 ソースから実行するには **Node.js `>= 22.19.0`** および **FFmpeg / FFprobe**（macOS：`brew install ffmpeg`）が必要です。
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install && npm run build
-npm --prefix desktop install && npm --prefix desktop run dev
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci && npm run build
+npm --prefix desktop ci && npm --prefix desktop run dev
 ```
 
 ### 2. ローカルのコーディングエージェントを接続（BYOA）
@@ -156,9 +150,8 @@ OpenTV MCP ツールと opentv://skills/short-drama を使って、9:16 サイ�
 ### 4. ソースから Web Studio を起動（ブラウザモード）
 
 ```sh
-git clone https://github.com/nexu-io/opentv.git
-cd opentv && npm install
-cp .env.example .env.local   # ATLASCLOUD_API_KEY を設定（または設定画面で OpenDesign Go にログイン）
+git clone --branch main --single-branch https://github.com/hell401/opentv.git
+cd opentv && npm ci
 npm run build && npm start   # http://127.0.0.1:41730 を開く（開発時は npm run dev）
 ```
 
