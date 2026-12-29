@@ -1,5 +1,18 @@
 <p align="center"><img src="docs/assets/readme/opentv-wordmark.svg" width="270" alt="OpenTV"></p>
 
+## RainNexus · 快速开始
+
+**图像** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
+**有声视频** · MiniMax H3 (16:9) &nbsp; · &nbsp; **配音** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **文本** · GLM 5.3 Flash
+
+1. 运行本 Fork 的 `main`。在 **模型管理 → 添加供应商** 中先点 **RainNexus**，再填密钥。
+2. 填入 [模型 API Key](https://nexus.raindroprule.com/console/llm-key)，保留预设地址，保存并刷新模型列表。
+3. 在图片节点选 RainNexus，用 **Qwen Image 2.1** 生成一张 16:9、1K 分镜图。视频节点选 **MiniMax H3**，用该图作为首帧生成 720p 视频。配音可选小禾 `xiaohe`。
+
+[配置与限制](docs/RAINNEXUS.md) · [接口文档](https://nexus.raindroprule.com/documents) · 生成会消耗账户额度。
+
+---
+
 <p align="center"><strong>🎬 Higgsfield &amp; LibTV 开源替代 —— 💸 成本直降 10 倍，🚀 打造百万播放爆款与 10 万美金 AI 短剧</strong></p>
 
 > [!TIP]

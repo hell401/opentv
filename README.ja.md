@@ -1,5 +1,18 @@
 <p align="center"><img src="docs/assets/readme/opentv-wordmark.svg" width="270" alt="OpenTV"></p>
 
+## RainNexus · クイックスタート
+
+**画像** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
+**音声付き動画** · MiniMax H3 (16:9) &nbsp; · &nbsp; **音声合成** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **テキスト** · GLM 5.3 Flash
+
+1. このフォークの `main` を起動し、**Model Manager → Add Provider** でキーを入力する前に **RainNexus** を選びます。
+2. [モデル API キー](https://nexus.raindroprule.com/console/llm-key) を入力し、既定の URL のまま保存してモデル一覧を更新します。
+3. 画像ノードで RainNexus を選び、**Qwen Image 2.1** で 16:9 の 1K 画像を生成します。この画像を最初のフレームにして **MiniMax H3** で 720p 動画を作成できます。音声は `xiaohe` を選びます。
+
+[設定と制限](docs/RAINNEXUS.md) · [API ドキュメント](https://nexus.raindroprule.com/documents) · 生成には有料クレジットを消費します。
+
+---
+
 <p align="center"><strong>🎬 Higgsfield &amp; LibTV のオープンソース代替 —— 💸 AI 動画制作コストを 1/10 に削減、🚀 100 万再生ヒットと 10 万ドル級ショートドラマを実現</strong></p>
 
 > [!TIP]

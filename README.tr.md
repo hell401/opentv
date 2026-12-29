@@ -1,5 +1,18 @@
 <p align="center"><img src="docs/assets/readme/opentv-wordmark.svg" width="270" alt="OpenTV"></p>
 
+## RainNexus · Hızlı başlangıç
+
+**Görsel** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
+**Sesli video** · MiniMax H3 (16:9) &nbsp; · &nbsp; **Seslendirme** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **Metin** · GLM 5.3 Flash
+
+1. Bu fork'un `main` dalını çalıştırın. **Model Manager → Add Provider** bölümünde anahtarı girmeden önce **RainNexus** seçeneğini belirleyin.
+2. [Model API anahtarı](https://nexus.raindroprule.com/console/llm-key) değerini girin, varsayılan URL'yi koruyun, kaydedin ve model listesini yenileyin.
+3. Görsel düğümünde RainNexus'u seçin ve **Qwen Image 2.1** ile 16:9 oranında 1K görsel oluşturun. Bunu **MiniMax H3** ile oluşturacağınız 720p videonun ilk karesi olarak kullanın. Ses için `xiaohe` seçin.
+
+[Ayarlar ve sınırlar](docs/RAINNEXUS.md) · [API belgeleri](https://nexus.raindroprule.com/documents) · Üretim ücretli kredi tüketir.
+
+---
+
 <p align="center"><strong>🎬 Higgsfield ve LibTV’ye Açık Kaynak Alternatif — 💸 Yapay Zeka Video Maliyetini 10 Kat Düşürün, 🚀 1 Milyon İzlenen Viral İçerikler ve 100 Bin Dolarlık Diziler Yayınlayın</strong></p>
 
 <p align="center">

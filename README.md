@@ -1,5 +1,18 @@
 <p align="center"><img src="docs/assets/readme/opentv-wordmark.svg" width="270" alt="OpenTV"></p>
 
+## RainNexus · Quick start
+
+**Images** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
+**Video with audio** · MiniMax H3 (16:9) &nbsp; · &nbsp; **Speech** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **Text** · GLM 5.3 Flash
+
+1. Run this fork’s `main`. In **Model Manager → Add Provider**, select **RainNexus** before entering a key.
+2. Enter your [Model API key](https://nexus.raindroprule.com/console/llm-key), keep the preset URL, save and refresh the model list.
+3. Choose RainNexus on the image node and generate a 1K, 16:9 frame with **Qwen Image 2.1**. Use it as the first frame of a 720p **MiniMax H3** video. For speech, select `xiaohe`.
+
+[Setup and limits](docs/RAINNEXUS.md) · [API docs](https://nexus.raindroprule.com/documents) · Generation uses paid credits.
+
+---
+
 <p align="center"><strong>🎬 Open-Source Alternative to Higgsfield &amp; LibTV — 💸 Cut AI Video Cost 10×, 🚀 Ship 1M-View Viral Hits &amp; $100K Dramas</strong></p>
 
 > [!TIP]

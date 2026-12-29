@@ -1,5 +1,18 @@
 <p align="center"><img src="docs/assets/readme/opentv-wordmark.svg" width="270" alt="OpenTV"></p>
 
+## RainNexus · เริ่มต้นใช้งาน
+
+**รูปภาพ** · Qwen Image 2.1 / MiniMax H3 Image / MOSS Image<br>
+**วิดีโอพร้อมเสียง** · MiniMax H3 (16:9) &nbsp; · &nbsp; **เสียงบรรยาย** · IndexTTS-2.5 (WAV) &nbsp; · &nbsp; **ข้อความ** · GLM 5.3 Flash
+
+1. เปิดสาขา `main` ของฟอร์กนี้ ไปที่ **Model Manager → Add Provider** แล้วเลือก **RainNexus** ก่อนใส่คีย์
+2. ใส่ [คีย์ API ของโมเดล](https://nexus.raindroprule.com/console/llm-key) ใช้ URL ที่กำหนดไว้ บันทึกแล้วรีเฟรชรายการโมเดล
+3. เลือก RainNexus ในโหนดรูปภาพ แล้วใช้ **Qwen Image 2.1** สร้างภาพ 1K ขนาด 16:9 ใช้ภาพนั้นเป็นเฟรมแรกของวิดีโอ 720p ใน **MiniMax H3** สำหรับเสียงให้เลือก `xiaohe`
+
+[การตั้งค่าและข้อจำกัด](docs/RAINNEXUS.md) · [เอกสาร API](https://nexus.raindroprule.com/documents) · การสร้างสื่อจะใช้เครดิตแบบชำระเงิน
+
+---
+
 <p align="center"><strong>🎬 ทางเลือกโอเพนซอร์สแทน Higgsfield &amp; LibTV — 💸 ลดต้นทุนวิดีโอ AI ลง 10 เท่า, 🚀 ปั้นผลงานไวรัล 1 ล้านวิว และซีรีส์สั้นมูลค่า $100K</strong></p>
 
 > [!TIP]
