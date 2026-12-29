@@ -1,3 +1,4 @@
+import { isRainNexus, rainImages, rainRatios } from './rainnexus.ts';
 import { isArkProvider } from './compatible-provider.ts';
 import { canonicalizeImageMode } from './model-capabilities.ts';
 import type { CompatibleModelDeclaration, ModelDescriptor } from './types.ts';
@@ -120,6 +121,13 @@ export function compatibleImageSpec(
     }
     const editing = required === 'image-to-image';
     if (editing && count !== undefined && count > max) return { error: `${model} supports at most ${max} images.` };
+    if (isRainNexus(baseUrl) && rainImages.has(model)) {
+      if (editing && count === 0) return { inputError: 'Image editing requires a source image.' };
+      if (ratio !== 'auto' && !rainRatios.includes(ratio)) return { error: 'Unsupported RainNexus aspect ratio.' };
+      if (params.resolution && !rainImages.get(model)?.includes(params.resolution.toUpperCase())) return { error: 'Unsupported RainNexus image resolution.' };
+      if (background === 'transparent' && model !== 'qwen-image-2.1') return { error: 'Choose Qwen for transparent images.' };
+      return { size: ratio, ...(editing && { edit }) };
+    }
     const output = relayImageSize(model, descriptor, editing, ratio, params.resolution);
     if (output.error) return output;
     if (editing && count === 0) return { inputError: 'Image editing requires a source image.' };

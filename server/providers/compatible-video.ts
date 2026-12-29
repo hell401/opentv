@@ -1,6 +1,8 @@
+import { isRainNexus, rainVideo } from '../../shared/rainnexus.ts';
+import { rainVideoApi, rainVideoPayload, signedResult } from './rainnexus.ts';
 import { runwayProviderId, runwayUrl } from '../../shared/runway.ts';
 import { compatibleApiBase, referenceProtocol } from '../../shared/video-references.ts';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { openAsBlob } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -21,7 +23,7 @@ import { readErrorBody } from './error-body.ts';
 import type { VideoGenerationRequest } from './video-request.ts';
 
 type Options = VideoGenerationRequest & { channel?: ProviderConfig; baseUrl: string; model: string; apiKey?: string; descriptor?: ModelDescriptor };
-type Job = { id?: string; status?: string; progress?: number; error?: unknown };
+type Job = { outputs?: string[]; id?: string; status?: string; progress?: number; error?: unknown };
 
 function videoSize(ratio = '16:9', resolution = '720p') {
   const side = /^(480|720|1080|1440|2160)p$/i.exec(resolution)?.[1];
@@ -229,7 +231,7 @@ function terminalFailure(job: Job, opts: Pick<Options, 'apiKey' | 'onTerminalErr
   throw error;
 }
 
-async function readJob(response: Response, opts: Pick<Options, 'signal' | 'apiKey'>, rejected?: () => Promise<void>): Promise<Job> {
+async function readJob(response: Response, opts: Pick<Options, 'signal' | 'apiKey' | 'baseUrl' | 'model'>, rejected?: () => Promise<void>): Promise<Job> {
   if (!response.ok) {
     const detail = compatibleErrorDetail(await readErrorBody(response), opts.apiKey);
     if (isSubmissionRejected(response.status)) await rejected?.();
@@ -241,6 +243,12 @@ async function readJob(response: Response, opts: Pick<Options, 'signal' | 'apiKe
     throw new Error('Invalid compatible video response.');
   }) as Job;
   if (!job || typeof job !== 'object') throw new Error('Invalid compatible video response.');
+  if (isRainNexus(opts.baseUrl) && opts.model === rainVideo) {
+    const envelope = job as { code?: number; data?: Job };
+    if (envelope.code !== 200 || !envelope.data) throw new Error('RainNexus video request failed.');
+    const { status, ...data } = envelope.data;
+    return { ...data, status: status === 'created' ? 'queued' : status === 'processing' ? 'in_progress' : status === 'timeout' ? 'failed' : status };
+  }
   return job;
 }
 
@@ -356,9 +364,11 @@ async function submitOpenAIVideo(opts: Options, tasks: VideoSubmissions) {
   signal.throwIfAborted();
   const { ffmpeg } = await resolveMediaBinaries();
   if (!ffmpeg) throw new Error('Install FFmpeg before generating compatible videos.');
-  const { body, identity } = await videoPayload(opts, ffmpeg, signal);
-  const url = compatibleApiBase(opts.baseUrl).trim().replace(/\/+$/, '') + '/videos';
+  const rain = isRainNexus(opts.baseUrl) && opts.model === rainVideo;
+  const { body, identity } = rain ? await rainVideoPayload(opts, signal) : await videoPayload(opts, ffmpeg, signal);
+  const url = (rain ? rainVideoApi : compatibleApiBase(opts.baseUrl).trim().replace(/\/+$/, '')) + '/videos';
   const headers = compatHeaders(opts.apiKey, typeof body === 'string' ? { 'Content-Type': 'application/json' } : {});
+  if (rain && !opts.idempotencyKey) headers['Idempotency-Key'] = randomUUID();
   const replacement = opts.editReplacement;
   const channel = replacement && videoChannelHash(opts.providerId ?? '', 'openai-videos', opts.baseUrl, opts.apiKey);
   const attempt = channel && replacement?.attempts?.[channel];
@@ -393,7 +403,8 @@ async function submitOpenAIVideo(opts: Options, tasks: VideoSubmissions) {
 async function lookupOpenAIVideo(opts: VideoLookup, id: string, ffmpeg: string, edit: boolean, job?: Job) {
   const { signal } = opts;
   const url = compatibleApiBase(opts.baseUrl).trim().replace(/\/+$/, '') + '/videos';
-  const statusUrl = url + '/' + encodeURIComponent(id);
+  const rain = isRainNexus(opts.baseUrl) && opts.model === rainVideo;
+  const statusUrl = rain ? rainVideoApi + '/predictions/' + encodeURIComponent(id) + '/result' : url + '/' + encodeURIComponent(id);
   for (;;) {
     if (job) {
       if (job.id !== undefined && job.id !== id) throw new Error('Mismatched compatible video job ID.');
@@ -415,7 +426,7 @@ async function lookupOpenAIVideo(opts: VideoLookup, id: string, ffmpeg: string, 
     job = await lookupVideoJob(statusUrl, opts.apiKey, signal, 3000, 60_000, response => readJob(response, opts), opts.once);
   }
   await opts.update('succeeded');
-  const buffer = await download(statusUrl + '/content', opts.apiKey, signal);
+  const buffer = rain ? await download(signedResult(job.outputs?.[0]), undefined, signal) : await download(statusUrl + '/content', opts.apiKey, signal);
   await validateMp4Buffer(buffer, ffmpeg, signal, false, { selfContained: edit });
   return buffer;
 }

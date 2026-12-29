@@ -6,6 +6,7 @@ import type { Locale } from '../../i18n/locale.ts';
 
 const geminiEndpoint = 'https://generativelanguage.googleapis.com/v1beta/openai';
 const models = new Map([
+  ['https://nexus.raindroprule.com/v1', 'glm-5.3-flash'],
   ['https://api.openai.com/v1', 'gpt-4.1-mini'],
   ['https://openrouter.ai/api/v1', 'openai/gpt-4.1-mini'],
   [geminiEndpoint, 'gemini-3.8-flash'],

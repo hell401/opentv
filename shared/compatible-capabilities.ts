@@ -1,3 +1,4 @@
+import { isRainNexus, rainCapabilities, rainCatalog, rainImages } from './rainnexus.ts';
 import { isSyncHost } from './sync-lipsync.ts';
 import { videoUpscaleCapabilities, videoUpscaleProtocol } from './video-upscale.ts';
 import { referenceProtocol } from './video-references.ts';
@@ -317,7 +318,7 @@ function resolveModel(
     const modes = requested?.map(canonicalizeImageMode);
     const standard = !ark && standardImageFeatures(id, {
       ...declared, maxInputImages: Math.min(declared.maxInputImages ?? 16, row?.maxInputImages ?? 16),
-    }, Boolean(manualProtocol(manual)));
+    }, Boolean(manualProtocol(manual)) || (isRainNexus(baseUrl) && rainImages.has(id)));
     if (standard) info.protocol = standard.protocol;
     const features = standard || arkImageFeatures(id, {
       ...model, supportedModes: undefined, supportsReferenceImages: declared.supportsReferenceImages,
@@ -489,10 +490,11 @@ function resolveModel(
     model.disabledReason ??= reason;
     model.unavailableReason ??= model.disabledReason;
   }
-  return model;
+  return isRainNexus(baseUrl) ? rainCapabilities(model) : model;
 }
 
 export function compatibleCatalog(channel: Channel, rows: ReadonlyMap<string, CompatibleModelDeclaration>): ModelDescriptor[] {
+  if (isRainNexus(channel.baseUrl)) rows = rainCatalog(rows);
   const custom = new Map<string, ModelDescriptor>();
   for (const model of channel.customModels ?? []) {
     const id = model.id?.trim();

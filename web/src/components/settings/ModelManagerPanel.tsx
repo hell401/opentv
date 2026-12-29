@@ -1,3 +1,4 @@
+import { rainBase } from '@shared/rainnexus';
 import { LoginButton } from '../common/LoginButton';
 import { BRAND } from '@shared/brand';
 import { useRef, useState } from 'react';
@@ -306,6 +307,11 @@ export function ModelManagerPanel() {
 
         {showAddProvider && (
           <div className="otv-card otv-card-pad" style={{ background: 'var(--otv-surface-2)', gap: 'var(--od-space-10)' }}>
+            <Button type="button" variant="secondary" disabled={creatingSubmitting || !!newApiKey || !!newName.trim() || (!!newBaseUrl.trim() && newBaseUrl !== 'https://api.openai.com/v1')} onClick={() => {
+              setNewName('RainNexus');
+              setNewKind('openai-compatible');
+              setNewBaseUrl(rainBase);
+            }}>{t.settings.rainNexusPreset}</Button>
             <div className="otv-grid-2">
               <div className="otv-form-stack">
                 <label className="otv-muted" style={{ fontSize: 'var(--od-text-xs)' }}>

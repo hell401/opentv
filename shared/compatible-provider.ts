@@ -1,3 +1,4 @@
+import { isRainNexus } from './rainnexus.ts';
 import { videoUpscaleBase, videoUpscaleProtocol } from './video-upscale.ts';
 import { isSyncHost, syncEndpoint } from './sync-lipsync.ts';
 import { agnesApiBase, compatibleApiBase, referenceBase, referenceProtocol } from './video-references.ts';
@@ -26,7 +27,7 @@ export function isArkProvider(providerId: string, baseUrl: string): boolean {
 }
 
 export function requiresCompatibleKey(id: string, baseUrl = ''): boolean {
-  return KEY_REQUIRED_PRESETS.has(id) || isArkProvider(id, baseUrl) || isAgnesEndpoint(baseUrl) || isRunwayEndpoint(baseUrl) || isSyncHost(baseUrl);
+  return isRainNexus(baseUrl) || KEY_REQUIRED_PRESETS.has(id) || isArkProvider(id, baseUrl) || isAgnesEndpoint(baseUrl) || isRunwayEndpoint(baseUrl) || isSyncHost(baseUrl);
 }
 
 export function isRunwayEndpoint(baseUrl: string) {

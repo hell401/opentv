@@ -541,6 +541,7 @@ export const en = {
     about: `About ${BRAND.displayName}`,
     agentModelsTab: 'Agent Models',
     genModelsTab: 'Generation Models',
+    rainNexusPreset: 'RainNexus',
     addProvider: 'Add Provider',
     testConnection: 'Test Connection',
     testing: 'Testing...',

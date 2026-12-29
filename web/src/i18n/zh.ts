@@ -540,6 +540,7 @@ export const zh = {
     about: `关于 ${BRAND.displayName}`,
     agentModelsTab: 'Agent 模型',
     genModelsTab: '生成模型',
+    rainNexusPreset: 'RainNexus',
     addProvider: '添加供应商',
     testConnection: '测试连接',
     testing: '测试中...',

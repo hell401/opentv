@@ -1,3 +1,4 @@
+import { isRainNexus, rainImages, rainApi, rainSpeech } from '../../shared/rainnexus.ts';
 import { runwayUrl } from '../../shared/runway.ts';
 import { readBoundedResponse } from '../projects/prism-templates.ts';
 import { isSyncHost, syncModelRows, syncModels } from './sync-catalog.ts';
@@ -582,6 +583,7 @@ export async function generateCompatibleImage(opts: ImageGenerationRequest & {
   if (error || inputError) throw new Error(error ?? inputError);
   const optionalSize = output.size && !isArkProvider(opts.providerId ?? '', baseUrl) && !customGptSize(opts.descriptor?.id ?? opts.model);
   const prompt = refs.length && !opts.prompt.trim() ? 'Enhance details while preserving the original subject and composition.' : opts.prompt;
+  if (isRainNexus(baseUrl) && rainImages.has(opts.model)) return (await import('./rainnexus.ts')).rainImage(opts, prompt, output.size);
   if (opts.resolvedMask && (!edit || !refs.length || !opts.resolvedMask.path)) throw new Error('A mask requires an image edit.');
   if (edit) {
     const endpoint = URL.parse(baseUrl);
@@ -780,15 +782,16 @@ export async function generateCompatibleSpeech(opts: {
   opts.signal?.throwIfAborted();
   const timeout = AbortSignal.timeout(120_000);
   const signal = opts.signal ? AbortSignal.any([opts.signal, timeout]) : timeout;
-  const format = opts.responseFormat?.trim() || 'mp3';
-  const res = await compatibleFetch(`${baseUrl}/audio/speech`, {
+  const index = isRainNexus(baseUrl) && model.id === rainSpeech;
+  const format = index ? 'wav' : opts.responseFormat?.trim() || 'mp3';
+  const res = await compatibleFetch(index ? rainApi + '/indextts/audio/speech' : `${baseUrl}/audio/speech`, {
     method: 'POST',
     headers: compatHeaders(opts.apiKey, { 'Content-Type': 'application/json' }),
     body: JSON.stringify({
       model: model.id,
       input: opts.input,
       voice,
-      response_format: format,
+      response_format: format, ...(index && { stream: false }),
     }),
     redirect: 'error',
     signal,
