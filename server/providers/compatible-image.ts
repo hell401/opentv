@@ -156,7 +156,7 @@ export async function editResults(response: Response, signal: AbortSignal, downl
 }
 
 export async function generationResults(res: Response, signal?: AbortSignal) {
-  const json = (await res.json()) as { data?: Array<{ b64_json?: string; url?: string }> };
+  const json = (await res.json()) as { data?: Array<{ b64_json?: string; url?: string; task_id?: unknown }> };
   const items = Array.isArray(json?.data) ? json.data : [];
   if (!items.length) throw new Error('Compatible endpoint returned no images');
 
@@ -170,6 +170,9 @@ export async function generationResults(res: Response, signal?: AbortSignal) {
       const downloaded = await downloadMediaOutput(item.url.trim(), { signal });
       out.push({ buffer: downloaded.buffer, mimeType: downloaded.mimeType });
     }
+  }
+  if (!out.length && items.some((item) => typeof item?.task_id === 'string' && item.task_id.trim())) {
+    throw new Error('Compatible endpoint accepted an asynchronous image task. Check its status with the provider before retrying to avoid duplicate charges.');
   }
   if (!out.length) throw new Error('Compatible endpoint returned no images');
   return out;
